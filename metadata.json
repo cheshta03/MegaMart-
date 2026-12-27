@@ -1,0 +1,6 @@
+{
+  "name": "Kova",
+  "description": "Minimalist electronic gadgets storefront with light and dark mode, secure checkout, order tracking, AI shopping assistant, and seller inventory dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,405 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Electronic gadget catalog item managed by sellers.",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Unique uppercase product SKU."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Product display name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Audio", "Wearables", "Input", "Power", "Desk"],
+          "description": "Hardware category."
+        },
+        "priceCents": {
+          "type": "integer",
+          "description": "Unit price in USD cents."
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Current available stock count."
+        },
+        "lowStockThreshold": {
+          "type": "integer",
+          "description": "Threshold below which low-stock alert appears."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800,
+          "description": "Product editorial description."
+        },
+        "finish": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Primary surface finish."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Relative image URL for product photography."
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Up to 6 concise hardware specifications."
+        },
+        "warrantyMonths": {
+          "type": "integer",
+          "description": "Warranty length in months."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether item appears in featured storefront slots."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether item is visible in the public storefront."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "sku",
+        "name",
+        "category",
+        "priceCents",
+        "stock",
+        "lowStockThreshold",
+        "description",
+        "finish",
+        "imageUrl",
+        "highlights",
+        "warrantyMonths",
+        "featured",
+        "active",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer account profile containing PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "seller"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Private customer order record with verified tokenized payment receipt and shipping details.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24,
+          "pattern": "^KVA-[A-Z0-9]{6,12}$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "shippingCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "shippingPostalCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "shippingCountry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "shippingMethod": {
+          "type": "string",
+          "enum": ["Standard", "Express"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of up to 20 order line items."
+        },
+        "subtotalCents": {
+          "type": "integer"
+        },
+        "shippingCents": {
+          "type": "integer"
+        },
+        "taxCents": {
+          "type": "integer"
+        },
+        "totalCents": {
+          "type": "integer"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Card", "UPI", "Cash on Delivery"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Paid", "Authorized", "Pending COD", "Refunded"]
+        },
+        "paymentReceiptId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "paymentSummary": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"]
+        },
+        "carrier": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "trackingNumber": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "estimatedDelivery": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "shippingAddress",
+        "shippingCity",
+        "shippingPostalCode",
+        "shippingCountry",
+        "shippingMethod",
+        "items",
+        "subtotalCents",
+        "shippingCents",
+        "taxCents",
+        "totalCents",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentReceiptId",
+        "paymentSummary",
+        "status",
+        "carrier",
+        "trackingNumber",
+        "estimatedDelivery",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrackingSummary": {
+      "title": "TrackingSummary",
+      "description": "Public non-PII shipment status summary keyed by exact orderNumber.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24,
+          "pattern": "^KVA-[A-Z0-9]{6,12}$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"]
+        },
+        "carrier": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "trackingNumber": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "estimatedDelivery": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "destinationCity": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "timeline": {
+          "type": "array",
+          "description": "Up to 8 tracking milestone objects."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "status",
+        "carrier",
+        "trackingNumber",
+        "estimatedDelivery",
+        "destinationCity",
+        "itemCount",
+        "timeline",
+        "updatedAt"
+      ]
+    },
+    "InventoryLog": {
+      "title": "InventoryLog",
+      "description": "Audit trail of stock changes recorded by sellers.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "previousStock": {
+          "type": "integer"
+        },
+        "newStock": {
+          "type": "integer"
+        },
+        "delta": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "productName",
+        "previousStock",
+        "newStock",
+        "delta",
+        "reason",
+        "actorUid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public hardware catalog. Only verified sellers/admins can create, update, or delete."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with PII isolation."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer order records accessible only by order owner or verified admin."
+    },
+    "/tracking/{orderNumber}": {
+      "schema": { "$ref": "#/entities/TrackingSummary" },
+      "description": "Public single-document order tracking lookup containing zero PII. List queries forbidden."
+    },
+    "/inventoryLogs/{logId}": {
+      "schema": { "$ref": "#/entities/InventoryLog" },
+      "description": "Seller inventory adjustment audit log accessible only to verified admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": "string",
+      "description": "Allowlist of additional verified seller/admin UIDs."
+    }
+  }
+}
