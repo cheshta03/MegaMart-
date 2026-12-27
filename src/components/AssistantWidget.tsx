@@ -9,6 +9,7 @@ import {
 import type { ChatMessage, ChatProductSuggestion, Product } from '../types.ts';
 import { formatCurrency } from '../data/catalog.ts';
 import { ProductMedia } from './ProductMedia.tsx';
+import { BrandMark } from './BrandLogo.tsx';
 
 interface AssistantWidgetProps {
   open: boolean;
@@ -171,13 +172,16 @@ export function AssistantWidget({
         >
           {/* Header */}
           <div className="flex h-14 shrink-0 items-center justify-between border-b border-zinc-200 px-4 dark:border-zinc-800">
-            <div>
-              <h2 className="font-display text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-                MegaMart Assistant
-              </h2>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                Product guidance & troubleshooting
-              </p>
+            <div className="flex items-center gap-2.5">
+              <BrandMark className="h-6 w-6" />
+              <div>
+                <h2 className="font-display text-sm font-semibold leading-tight text-zinc-950 dark:text-zinc-50">
+                  MegaMart Assistant
+                </h2>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  Product guidance & troubleshooting
+                </p>
+              </div>
             </div>
             <div className="flex items-center gap-1">
               <button

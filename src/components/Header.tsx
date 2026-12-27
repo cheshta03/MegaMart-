@@ -1,4 +1,5 @@
 import { Moon, ShoppingBag, Sun } from 'lucide-react';
+import { BrandLogo } from './BrandLogo.tsx';
 
 export type ActiveView = 'home' | 'products' | 'track';
 
@@ -24,13 +25,14 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 h-14 border-b border-zinc-200/80 bg-[#FAFAFA]/92 backdrop-blur-md dark:border-zinc-800/80 dark:bg-[#0A0A0B]/92">
       <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-4 px-5 sm:gap-8 sm:px-8">
-        {/* Zone 1: Single wordmark */}
+        {/* Zone 1: Brand mark & wordmark */}
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="font-display text-lg font-semibold tracking-tight text-zinc-950 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-zinc-50"
+          aria-label="MegaMart Home"
+          className="inline-flex items-center rounded-md py-1 pr-1 whitespace-nowrap shrink-0 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
-          MegaMart
+          <BrandLogo size="md" />
         </button>
 
         {/* Zone 2: Clean single-line navigation links */}

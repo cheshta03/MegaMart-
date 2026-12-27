@@ -24,6 +24,7 @@ import {
 } from './lib/firebase.ts';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { Header, type ActiveView } from './components/Header.tsx';
+import { BrandLogo } from './components/BrandLogo.tsx';
 import { HomeView } from './components/HomeView.tsx';
 import { ProductsView } from './components/ProductsView.tsx';
 import { ProductDetailModal } from './components/ProductDetailModal.tsx';
@@ -297,9 +298,7 @@ function MegaMartApp() {
       {/* Quiet Footer */}
       <footer className="border-t border-zinc-200/80 py-8 dark:border-zinc-800/80">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 text-xs text-zinc-500 sm:px-8 dark:text-zinc-400">
-          <p className="font-display font-medium text-zinc-900 dark:text-zinc-100">
-            MegaMart · Minimalist Electronic Hardware
-          </p>
+          <BrandLogo size="sm" showTagline />
           <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"
